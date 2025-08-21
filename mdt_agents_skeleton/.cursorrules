@@ -1,0 +1,9 @@
+
+# Repo-wide rules for Cursor
+- 目标：实现多学科会诊的可审计、可引用、可收敛的多 Agent 编排。
+- Python 3.11；Django 5 + DRF + Channels；类型注解必填；黑白名单日志（不得写入PHI）。
+- Agent 输出必须通过 Pydantic (schemas.py) 校验；消息字段必含：case_id/round/from/to/type/schema/payload。
+- 外部API必须由 tools/* 统一封装，严禁在 Agent 里直连。
+- Prompt 模板集中在 /prompts，严禁硬编码。
+- 每个 Agent 提供 /apps/orchestrator/agents/{name}.py 与 /agents/{name}.md（Cursor 指南）、对应单测在 tests/。
+- CI 需运行 `pytest -q` 并保证关键模块覆盖率≥80%。
